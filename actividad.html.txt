@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Actividad - Día de Colores</title>
+  <meta charset="utf-8">
+</head>
+<body style="font-family:sans-serif;">
+  <h2>🎯 Panel de Actividad</h2>
+  <input type="text" id="buscar" placeholder="Buscar por nombre o curso" />
+  <button onclick="buscar()">Buscar</button>
+  <div id="resultados"></div>
+
+  <script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbziyZi2nprUh90c-T39qsBaCckwUfu4VfA9q0Fc0SN6vgNtKjEvkPdilBTHykgmAT51/exec'; // 🔹 pega tu URL del Apps Script aquí
+    const actividadActual = prompt("Nombre exacto de la actividad:");
+
+    async function buscar() {
+      const res = await fetch(scriptURL);
+      const datos = await res.json();
+      const busqueda = document.getElementById('buscar').value.toLowerCase();
+      const resultados = datos.filter((r, i) =>
+        i > 0 && r[2] === actividadActual &&
+        (r[0].toLowerCase().includes(busqueda) || r[1].toLowerCase().includes(busqueda))
+      );
+
+      let html = '';
+      resultados.forEach((r, i) => {
+        html += `
+          <div style="margin:10px;padding:10px;border:1px solid #ccc;">
+            <b>${r[0]}</b> (${r[1]})<br>
+            Tickets: ${r[3]}<br>
+            Completado: ${r[4]}
+            <button onclick="completar('${r[0]}')">✅ Marcar completado</button>
+          </div>`;
+      });
+      document.getElementById('resultados').innerHTML = html || "No se encontró.";
+    }
+
+    async function completar(nombre) {
+      const data = {
+        nombre: nombre,
+        curso: "",
+        actividad: actividadActual,
+        cantidad: "",
+        completado: "✅"
+      };
+      await fetch(scriptURL, { method: 'POST', body: JSON.stringify(data) });
+      alert("Marcado como completado ✅");
+      buscar();
+    }
+  </script>
+</body>
+</html>

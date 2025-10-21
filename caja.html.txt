@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Caja - Día de Colores</title>
+  <meta charset="utf-8">
+</head>
+<body style="font-family:sans-serif;">
+  <h2>🎟️ Registro de Tickets</h2>
+  <form id="ticketForm">
+    <label>Nombre:</label><br>
+    <input type="text" name="nombre" required><br><br>
+
+    <label>Curso:</label><br>
+    <input type="text" name="curso" required><br><br>
+
+    <label>Actividad:</label><br>
+    <select name="actividad" required>
+      <option>Húndelo en el mar</option>
+      <option>Encuentra el tesoro</option>
+      <option>Juego de memoria</option>
+      <option>Carrera de botes</option>
+      <option>Vete de Pesca</option>
+      <option>Just dance</option>
+      <option>Decora tu slime</option>
+      <option>Tiro al pulpo</option>
+      <option>Pinta carita</option>
+      <option>Inflables</option>
+      <option>Videojuegos</option>
+      <option>Simulador</option>
+      <option>Realidad virtual</option>
+      <option>Polaroid</option>
+      <option>Foto digital</option>
+      <option>VIP</option>
+    </select><br><br>
+
+    <label>Cantidad:</label><br>
+    <input type="number" name="cantidad" min="1" required><br><br>
+
+    <button type="submit">Registrar venta</button>
+  </form>
+
+  <p id="respuesta"></p>
+
+  <script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbziyZi2nprUh90c-T39qsBaCckwUfu4VfA9q0Fc0SN6vgNtKjEvkPdilBTHykgmAT51/exec'; // 🔹 tu URL aquí
+    const form = document.getElementById('ticketForm');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const data = {
+        nombre: form.nombre.value,
+        curso: form.curso.value,
+        actividad: form.actividad.value,
+        cantidad: form.cantidad.value,
+        completado: "❌"
+      };
+      fetch(scriptURL, {
+        method: 'POST',
+        body: JSON.stringify(data)
+      }).then(r => {
+        document.getElementById('respuesta').textContent = "✅ Registrado correctamente";
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>
